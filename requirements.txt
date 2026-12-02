@@ -1,8 +1,17 @@
-langchain 
-wikipedia 
-langchain-community 
-langchain-openai
+langchain
+langchain-classic
+langchain-community
 langchain-anthropic
+langchain-openai
 python-dotenv
 pydantic
-duckduckgo-search
+wikipedia
+ddgs
+# RAG
+langchain-chroma
+chromadb
+langchain-text-splitters
+fastembed
+pypdf
+# tests
+pytest

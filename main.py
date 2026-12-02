@@ -5,7 +5,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 from langchain_classic.agents import create_tool_calling_agent, AgentExecutor
 # Added save_to_file_tool to the import list below
-from tools import search_tool, wikipedia_tool, save_to_file_tool 
+from tools import search_tool, wikipedia_tool, save_to_file_tool, knowledge_base_tool
 import os
 
 load_dotenv()
@@ -24,6 +24,8 @@ prompt = ChatPromptTemplate.from_messages([
     ("system", 
      """You are a helpful research assistant that helps generate research papers.
      Complete the user query and use necessary tools to generate a research paper.
+     First check knowledge_base_tool for the user's own documents, then use web search and Wikipedia
+     to fill gaps. Cite where each fact came from.
      
      Your final response MUST be a valid JSON object matching this schema:
      {format_instructions}
@@ -33,7 +35,7 @@ prompt = ChatPromptTemplate.from_messages([
     ("placeholder", "{agent_scratchpad}"),
 ]).partial(format_instructions=Parser.get_format_instructions())
 
-tools = [search_tool, wikipedia_tool, save_to_file_tool]
+tools = [knowledge_base_tool, search_tool, wikipedia_tool, save_to_file_tool]
 
 # Removed custom output_parser here so tool calling doesn't break
 agent = create_tool_calling_agent(llm=llm, tools=tools, prompt=prompt) 

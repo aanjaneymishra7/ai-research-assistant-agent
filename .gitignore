@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# RAG vector database (rebuilt with: python rag_cli.py ingest ...)
+.rag_db/
+pyvenv.cfg
